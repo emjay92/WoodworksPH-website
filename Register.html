@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – Woodworks Furniture</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .strength-bar  { height:4px; border-radius:4px; background:rgba(255,255,255,.1); margin-top:8px; overflow:hidden; }
+    .strength-fill { height:100%; border-radius:4px; width:0%; background:transparent; transition:width .3s,background .3s; }
+    .strength-label{ font-size:11px; margin-top:5px; color:rgba(255,255,255,.4); min-height:14px; }
+    .divider { border:none; border-top:1px solid rgba(255,255,255,.08); margin:18px 0; }
+    .section-tag { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:rgba(196,149,106,.7); margin-bottom:14px; }
+    select.form-select {
+      width:100%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+      border-radius:12px; padding:13px 16px; color:#fff;
+      font-family:'Outfit',sans-serif; font-size:14px; outline:none;
+      transition:border-color .2s,background .2s; appearance:none; cursor:pointer;
+    }
+    select.form-select:focus { border-color:rgba(196,149,106,.6); background:rgba(255,255,255,.12); }
+    select.form-select option { background:#2d1e0f; color:#fff; }
+  </style>
+</head>
+<body class="auth-page">
+<div class="container">
+  <div class="login-card" style="max-width:460px;">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;font-style:italic;color:#fff;text-align:center;margin-bottom:8px;">Create Account</h2>
+    <p class="subtext">Join the Woodworks community</p>
+
+    <p class="section-tag">Personal Information</p>
+    <div class="form-group">
+      <label>FULL NAME</label>
+      <input type="text" id="fullName" placeholder="Juan dela Cruz"/>
+    </div>
+    <div class="form-group">
+      <label>EMAIL ADDRESS</label>
+      <input type="email" id="email" placeholder="you@email.com"/>
+    </div>
+    <div class="form-group">
+      <label>PHONE NUMBER (optional)</label>
+      <input type="tel" id="phone" placeholder="+63 9XX XXX XXXX"/>
+    </div>
+
+    <hr class="divider"/>
+    <p class="section-tag">Password</p>
+
+    <div class="form-group">
+  <label>PASSWORD</label>
+  <input type="password" id="password" placeholder="At least 6 characters" oninput="checkStrength(this.value)"/>
+  
+  <div class="strength-bar">
+    <div class="strength-fill" id="strengthFill"></div>
+  </div>
+
+  <div class="strength-label" id="strengthLabel"></div>
+</div>
+
+    <div class="form-group">
+      <label>CONFIRM PASSWORD</label>
+      <input type="password" id="confirmPass" placeholder="Repeat password"/>
+    </div>
+
+    <hr class="divider"/>
+    <p class="section-tag">Security Question</p>
+    <p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:14px;font-weight:300;">Used to verify your identity if you forget your password.</p>
+
+    <div class="form-group">
+      <label>CHOOSE A QUESTION</label>
+      <select class="form-select" id="secQuestion">
+        <option value="" disabled selected>Select a question…</option>
+        <option>What is your mother's maiden name?</option>
+        <option>What was the name of your first pet?</option>
+        <option>What city were you born in?</option>
+        <option>What is your childhood nickname?</option>
+        <option>What is the name of your elementary school?</option>
+        <option>What was the make of your first car?</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>YOUR ANSWER</label>
+      <input type="text" id="secAnswer" placeholder="Enter your answer"/>
+    </div>
+
+    <p id="errorMsg" style="color:#e07070;font-size:12px;margin-bottom:10px;text-align:center;min-height:18px;"></p>
+    <button class="submit-btn" onclick="handleRegister()">Create Account</button>
+
+    <div class="alt-link" style="margin-top:18px;">Already have an account? <a href="login.html">Log In</a></div>
+    <div class="alt-link" style="margin-top:8px;"><a href="home.html">← Back to Home</a></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  function handleRegister() {
+  const fullName    = document.getElementById("fullName").value;
+  const email       = document.getElementById("email").value;
+  const phone       = document.getElementById("phone").value;
+  const password    = document.getElementById("password").value;
+  const confirmPass = document.getElementById("confirmPass").value;
+  const secQuestion = document.getElementById("secQuestion").value;
+  const secAnswer   = document.getElementById("secAnswer").value;
+  const err         = document.getElementById("errorMsg");
+
+  if (!fullName) { err.textContent = "Please enter your full name."; return; }
+  if (!email || !email.includes("@")) { err.textContent = "Please enter a valid email."; return; }
+  if (password.length < 6) { err.textContent = "Password must be at least 6 characters."; return; }
+  if (password !== confirmPass) { err.textContent = "Passwords do not match."; return; }
+  if (!secQuestion) { err.textContent = "Please select a security question."; return; }
+  if (!secAnswer) { err.textContent = "Please answer your security question."; return; }
+
+  err.textContent = "";
+
+  if (!fullName || !email || !password) {
+  document.getElementById("errorMsg").textContent = "Please fill all fields.";
+  return;
+}
+
+ fetch("http://localhost:3000/api/register", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    fullName,
+    email,
+    password,
+    secQuestion,
+    secAnswer
+  })
+})
+.then(async (res) => {
+  const text = await res.text();
+
+  if (!text) {
+    throw new Error("Empty response from server");
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    console.error("Invalid JSON:", text);
+    throw new Error("Server error (invalid response)");
+  }
+})
+.then((data) => {
+  if (data.error) {
+    err.textContent = data.error;
+  } else {
+   
+    const user = {
+      id: data.id,
+      fullName: fullName,
+      email: email
+    };
+    saveUser(user);
+    alert(data.message);
+    
+    
+    window.location.href = "home.html";
+  }
+})
+.catch((err) => {
+  console.error(err);
+  document.getElementById("errorMsg").textContent = err.message;
+});
+}
+</script>
+</body>
+</html>

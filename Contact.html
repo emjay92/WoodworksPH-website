@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Woodworks Furniture</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="Contact.css" rel="stylesheet"/>
+  
+</head>
+<body class="home-page">
+
+<!-- NAV -->
+<nav class="main-nav">
+  <div class="nav-left-spacer"></div>
+  <div class="nav-pill">
+    <a href="home.html"    class="nav-link">Home</a>
+    <a href="home.html#products" class="nav-link">Product</a>
+    <a href="home.html#about"    class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link active">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="year-label">2019</div>
+    <div class="brand-row">
+      <span style="font-size:18px;">🪑</span>
+      <span class="brand-name">WOODWORKS</span>
+    </div>
+    <div class="auth-area" id="authArea">
+      <a href="login.html"    class="auth-btn outline">Login</a>
+      <a href="register.html" class="auth-btn filled">Register</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="contact-hero">
+  <p class="contact-hero-eyebrow">Get In Touch</p>
+  <h1>We'd love to <em>hear from you</em></h1>
+  <p>Have a question, custom order, or just want to say hello?</p>
+</div>
+
+
+<div style="background:#f5ede0;">
+  <div class="contact-wrap">
+
+    
+    <div class="contact-info">
+
+      <a class="info-card" href="mailto:woodworksfurniture2019@gmail.com">
+        <div class="info-icon email">📧</div>
+        <div class="info-text">
+          <div class="info-label">Email Us</div>
+          <div class="info-value">woodworksphcs@gmail.com</div>
+          <div class="info-sub">We reply within 24 hours</div>
+        </div>
+      </a>
+
+      <a class="info-card" href="https://www.facebook.com/share/1DaqtMe8iu/" target="_blank">
+        <div class="info-icon facebook">👍</div>
+        <div class="info-text">
+          <div class="info-label">Facebook</div>
+          <div class="info-value">Woodworks Furniture PH</div>
+          <div class="info-sub">Message us on Facebook for fastest response</div>
+        </div>
+      </a>
+
+      <a class="info-card" href="tel:+639XXXXXXXXX">
+        <div class="info-icon phone">📞</div>
+        <div class="info-text">
+          <div class="info-label">Call / Viber / WhatsApp</div>
+          <div class="info-value">0918 917 1434</div>
+          <div class="info-sub">Mon – Sat, 8:00 AM – 6:00 PM</div>
+        </div>
+      </a>
+
+      <div class="hours-card">
+        <div class="hours-icon">🕗</div>
+        <div class="hours-text">
+          <div class="info-label">Business Hours</div>
+          <div class="info-value">Monday – Saturday</div>
+          <div class="info-sub">8:00 AM – 6:00 PM · Sunday: By appointment</div>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div class="contact-form-box">
+      <div id="formArea">
+        <h2 class="form-title">Send us a message</h2>
+        <p class="form-sub">Fill out the form and we'll get back to you shortly.</p>
+
+        <div class="form-row">
+          <div class="cform-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Juan"/>
+          </div>
+          <div class="cform-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="dela Cruz"/>
+          </div>
+        </div>
+
+        <div class="cform-group">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="you@email.com"/>
+        </div>
+
+        <div class="cform-group">
+          <label>Phone Number</label>
+          <input type="tel" id="contactPhone" placeholder="+63 9XX XXX XXXX"/>
+        </div>
+
+        <div class="cform-group">
+          <label>Inquiry Type</label>
+          <select id="inquiryType">
+            <option value="" disabled selected>Select an option…</option>
+            <option>Product Inquiry</option>
+            <option>Custom Order</option>
+            <option>Price Quotation</option>
+            <option>Delivery & Shipping</option>
+            <option>After-Sales Support</option>
+            <option>General Question</option>
+          </select>
+        </div>
+
+        <div class="cform-group">
+          <label>Message</label>
+          <textarea id="contactMsg" placeholder="Tell us what you're looking for…"></textarea>
+        </div>
+
+        <p id="formErr" style="color:#c05050;font-size:12px;margin-bottom:10px;min-height:16px;"></p>
+
+        <button class="send-btn" onclick="sendMessage()">
+          Send Message <span>→</span>
+        </button>
+      </div>
+
+      
+      <div class="form-success" id="formSuccess">
+        <div class="tick">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+        <button class="send-btn" style="margin-top:24px;max-width:200px;margin-left:auto;margin-right:auto;" onclick="resetForm()">Send Another</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="map-strip">
+  <div class="map-inner">
+    <p class="eyebrow">Our Location</p>
+    <h2>Visit Our Workshop</h2>
+    <div class="map-box">
+      <div class="map-icon">📍</div>
+      <div>Parada, Santa Maria, Bulacan, Philippines</div>
+      <div class="map-address">Woodworks Furniture Workshop<br>San Jose del Monte, Bulacan 3023</div>
+    </div>
+  </div>
+</div>
+
+
+<footer class="site-footer" id="footer">
+  <div class="footer-brand">
+    <span style="font-size:22px;">🪑</span>
+    <span class="footer-name">WOODWORKS FURNITURE</span>
+  </div>
+  <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+    <a href="mailto:woodworksfurniture2019@gmail.com" style="color:rgba(255,255,255,.4);font-size:12px;text-decoration:none;">📧 Email</a>
+    <a href="https://www.facebook.com/WoodworksFurniturePH" target="_blank" style="color:rgba(255,255,255,.4);font-size:12px;text-decoration:none;">👍 Facebook</a>
+    <a href="tel:+639XXXXXXXXX" style="color:rgba(255,255,255,.4);font-size:12px;text-decoration:none;">📞 Call Us</a>
+  </div>
+  <div class="footer-copy">© 2019 Woodworks. All rights reserved.</div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  
+  document.addEventListener("DOMContentLoaded", function() {
+    updateAuthArea();
+  });
+
+  
+  function sendMessage() {
+    const firstName = document.getElementById("firstName").value.trim();
+    const lastName  = document.getElementById("lastName").value.trim();
+    const email     = document.getElementById("contactEmail").value.trim();
+    const phone     = document.getElementById("contactPhone").value.trim();
+    const type      = document.getElementById("inquiryType").value;
+    const msg       = document.getElementById("contactMsg").value.trim();
+    const err       = document.getElementById("formErr");
+
+    if (!firstName || !lastName) { err.textContent = "Please enter your full name."; return; }
+    if (!email || !email.includes("@")) { err.textContent = "Please enter a valid email."; return; }
+    if (!msg) { err.textContent = "Please write a message."; return; }
+
+    err.textContent = "";
+
+   
+    const messages = JSON.parse(localStorage.getItem("ww_messages") || "[]");
+    messages.push({ firstName, lastName, email, phone, type, msg, date: new Date().toISOString() });
+  fetch("http://localhost:3000/api/message", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    firstName,
+    lastName,
+    email,
+    phone,
+    type,
+    msg
+  })
+})
+.then(res => {
+  if (!res.ok) throw new Error("Server error");
+  return res.json();
+})
+.then(data => console.log("Message sent:", data))
+.catch(err => {
+  document.getElementById("formErr").textContent = "Server error. Try again.";
+});
+    
+    document.getElementById("formArea").style.display    = "none";
+    document.getElementById("formSuccess").style.display = "block";
+  }
+
+  function resetForm() {
+    document.getElementById("formArea").style.display    = "block";
+    document.getElementById("formSuccess").style.display = "none";
+    ["firstName","lastName","contactEmail","contactPhone","contactMsg"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("inquiryType").selectedIndex = 0;
+  }
+
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    const authArea = document.getElementById("authArea");
+    
+    
+    if (user && authArea) {
+      authArea.innerHTML = `
+        <div style="display:flex; align-items:center; gap:15px;">
+          <span class="user-greeting" style="color:white; font-size:14px; font-weight:500;">
+            Hi, ${user.email} 👋
+          </span>
+          <button class="auth-btn outline" onclick="logout()">Logout</button>
+        </div>`;
+    }
+  });
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.reload(); 
+  }
+  
+</script>
+</body>
+</html>

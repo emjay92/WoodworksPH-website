@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Orders – Woodworks Furniture</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .orders-container { max-width: 1000px; margin: 120px auto 60px; padding: 0 20px; }
+    .orders-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; font-style: italic; color: #fff; margin-bottom: 10px; }
+    .orders-subtitle { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 40px; }
+    .order-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+    .order-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; }
+    .order-id { font-weight: 600; color: #c4956a; }
+    .order-status { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .status-pending { background: rgba(255,193,7,0.2); color: #ffc107; }
+    .status-completed { background: rgba(76,175,80,0.2); color: #4caf50; }
+    .status-cancelled { background: rgba(244,67,54,0.2); color: #f44336; }
+    .order-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 16px; }
+    .detail-item { }
+    .detail-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .detail-value { font-size: 14px; color: #fff; }
+    .order-items { background: rgba(0,0,0,0.2); border-radius: 8px; padding: 16px; margin-top: 16px; }
+    .order-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .order-item:last-child { border-bottom: none; }
+    .item-name { color: #fff; }
+    .item-price { color: #c4956a; font-weight: 500; }
+    .no-orders { text-align: center; padding: 60px 20px; }
+    .no-orders-icon { font-size: 64px; margin-bottom: 20px; }
+    .no-orders-text { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 20px; }
+    .back-link { display: inline-block; margin-top: 20px; padding: 10px 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: #fff; text-decoration: none; transition: all 0.2s; }
+    .back-link:hover { background: rgba(255,255,255,0.15); }
+  </style>
+</head>
+<body class="home-page">
+
+
+<nav class="main-nav">
+  <div class="nav-left-spacer"></div>
+  <div class="nav-pill">
+    <a href="home.html" class="nav-link">Home</a>
+    <a href="home.html#products" class="nav-link">Product</a>
+    <a href="home.html#about" class="nav-link">About Us</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </div>
+  <div class="nav-right">
+    <div class="year-label">2019</div>
+    <div class="brand-row">
+      <img src="data:image/jpeg;base64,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" class="nav-logo" alt="logo"/>
+      <span class="brand-name">WOODWORKS</span>
+    </div>
+    <div class="auth-area" id="authArea">
+      <a href="login.html" class="auth-btn outline">Login</a>
+      <a href="register.html" class="auth-btn filled">Register</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="orders-container">
+  <h1 class="orders-title">My Orders</h1>
+  <p class="orders-subtitle">Track your furniture orders</p>
+
+  <div id="ordersContainer">
+    <div class="no-orders">
+      <div class="no-orders-icon">📦</div>
+      <div class="no-orders-text">You haven't placed any orders yet</div>
+      <a href="home.html" class="back-link">Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+
+  const user = requireAuth();
+
+  
+  document.addEventListener("DOMContentLoaded", function() {
+    updateAuthArea();
+    loadOrders();
+  });
+
+  
+  function loadOrders() {
+  
+    fetch(`http://localhost:3000/api/orders?email=${user.email}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.orders && data.orders.length > 0) {
+          displayOrders(data.orders);
+        }
+      })
+      .catch(err => {
+        console.log("No orders found or server error:", err);
+      });
+  }
+
+  function displayOrders(orders) {
+    const container = document.getElementById("ordersContainer");
+    container.innerHTML = "";
+
+    orders.forEach(order => {
+      const orderCard = document.createElement("div");
+      orderCard.className = "order-card";
+      
+      const statusClass = `status-${order.status || 'pending'}`;
+      const statusText = order.status ? order.status.charAt(0).toUpperCase() + order.status.slice(1) : 'Pending';
+      
+      orderCard.innerHTML = `
+        <div class="order-header">
+          <div class="order-id">Order #${order.ref || order.id}</div>
+          <div class="order-status ${statusClass}">${statusText}</div>
+        </div>
+        <div class="order-details">
+          <div class="detail-item">
+            <div class="detail-label">Order Date</div>
+            <div class="detail-value">${new Date(order.order_date || Date.now()).toLocaleDateString()}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Total Amount</div>
+            <div class="detail-value">₱ ${order.total || 0}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Customer Name</div>
+            <div class="detail-value">${order.first_name} ${order.last_name}</div>
+          </div>
+        </div>
+        <div class="order-items">
+          <div class="order-item">
+            <div class="item-name">${order.product_name}</div>
+            <div class="item-price">₱ ${order.price || 0}</div>
+          </div>
+        </div>
+      `;
+      
+      container.appendChild(orderCard);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Woodworks Furniture</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .forgot-link {
+      display: block; text-align: right;
+      font-size: 12px; color: #c4956a;
+      text-decoration: none; margin-top: -10px;
+      margin-bottom: 18px; font-weight: 500;
+      transition: color .2s;
+    }
+    .forgot-link:hover { color: #f0d0a8; }
+  </style>
+</head>
+<body class="auth-page">
+<div class="container">
+  <div class="login-card">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;font-style:italic;color:#fff;margin-bottom:8px;text-align:center;">
+      Welcome Back
+    </h2>
+    <p class="subtext">Log in to Woodworks Furniture</p>
+
+    <div class="form-group">
+      <label>EMAIL ADDRESS</label>
+      <input type="email" id="email" placeholder="you@email.com"/>
+    </div>
+
+    <div class="form-group">
+      <label>PASSWORD</label>
+      <input type="password" id="password" placeholder="••••••••"/>
+    </div>
+
+   
+    <a href="Forgot password.html" class="forgot-link">Forgot password?</a>
+
+    <p id="errorMsg" style="color:#e07070;font-size:12px;margin-bottom:10px;text-align:center;min-height:18px;"></p>
+
+    <button class="submit-btn" onclick="handleLogin()">Log In</button>
+
+    <div class="alt-link" style="margin-top:20px;">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+    <div class="alt-link" style="margin-top:8px;">
+      <a href="home.html">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  function handleLogin() {
+  const email    = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const err      = document.getElementById("errorMsg");
+
+  if (!email || !password) { 
+    err.textContent = "Please fill in all fields."; 
+    return; 
+  }
+
+  err.textContent = "";
+
+  fetch("http://localhost:3000/api/login", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  })
+})
+.then(async (res) => {
+  const text = await res.text();
+
+  console.log("RAW RESPONSE:", text); 
+
+  if (!text) {
+    throw new Error("Empty response from server");
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new Error("Invalid JSON from server");
+  }
+})
+.then((data) => {
+  if (data.error) {
+    err.textContent = data.error;
+  } else {
+   
+    if (data.user) {
+      saveUser(data.user);
+    }
+    alert(data.message);
+
+   
+    window.location.href = "home.html";
+  }
+})
+.catch((err) => {
+  console.error("LOGIN ERROR:", err);
+  alert(err.message);
+});
+}
+</script>
+</body>
+</html>

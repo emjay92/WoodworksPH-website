@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – Woodworks Furniture</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="Checkout.css" rel="stylesheet"/>
+  
+</head>
+<body>
+
+
+<div class="checkout-nav no-print">
+  <a href="home.html" class="back-btn">← Back to Shop</a>
+  <span class="brand">WOODWORKS</span>
+  <span class="secure-badge">🔒 Secure Checkout</span>
+</div>
+
+
+<div class="step-bar no-print" id="stepBar">
+  <div class="sbar-step active" id="sb1">
+    <div class="sbar-circle">1</div>
+    <div class="sbar-label">Details</div>
+  </div>
+  <div class="sbar-line" id="sl1"></div>
+  <div class="sbar-step" id="sb2">
+    <div class="sbar-circle">2</div>
+    <div class="sbar-label">Payment</div>
+  </div>
+  <div class="sbar-line" id="sl2"></div>
+  <div class="sbar-step" id="sb3">
+    <div class="sbar-circle">3</div>
+    <div class="sbar-label">Confirm</div>
+  </div>
+  <div class="sbar-line" id="sl3"></div>
+  <div class="sbar-step" id="sb4">
+    <div class="sbar-circle">✓</div>
+    <div class="sbar-label">Receipt</div>
+  </div>
+</div>
+
+
+<div class="checkout-wrap" id="checkoutWrap">
+
+  
+  <div>
+
+    
+    <div class="panel active co-card" id="panel1">
+      <h3>📦 Delivery Details</h3>
+      <div class="field-row">
+        <div class="field-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Juan"/>
+        </div>
+        <div class="field-group">
+          <label>Last Name</label>
+          <input type="text" id="lastName" placeholder="dela Cruz"/>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Email Address</label>
+        <input type="email" id="custEmail" placeholder="you@email.com"/>
+      </div>
+      <div class="field-group">
+        <label>Phone Number <span style="font-size:11px;color:rgba(255,255,255,.5);">(optional)</span></label>
+        <input type="tel" id="custPhone" placeholder="+63 9XX XXX XXXX"/>
+      </div>
+      <div class="field-group">
+        <label>Complete Address</label>
+        <input type="text" id="custAddress" placeholder="House No., Street, Barangay, City"/>
+      </div>
+      <div class="field-group">
+        <label>Order Notes (optional)</label>
+        <input type="text" id="custNotes" placeholder="Preferred delivery time, color, etc."/>
+      </div>
+      <p class="err-msg" id="err1"></p>
+      <button class="action-btn btn-dark" onclick="goToPayment()">Continue to Payment →</button>
+    </div>
+
+    
+ <div class="panel co-card" id="panel2">
+      <h3>💙 GCash Payment</h3>
+
+      <div class="gcash-header">
+        <div class="gcash-logo">💙</div>
+        <div class="gcash-header-text">
+          <div class="gcash-title">GCash</div>
+          <div class="gcash-sub">Fast · Safe · Cashless Payment</div>
+        </div>
+      </div>
+
+      <div class="amount-display">
+        <div class="amt-label">Amount to Pay</div>
+        <div class="amt-value" id="gcashAmount">₱ 0.00</div>
+      </div>
+
+      <div class="gcash-note">
+        <span>📋</span>
+        <div>Send payment to the GCash number below, then enter your GCash mobile number to confirm.</div>
+      </div>
+
+      <div class="gcash-number-display">
+        <div class="gn-label">Send GCash to</div>
+        <div class="gn-num">09660499672</div>
+        <div class="gn-name">Woodworks Furniture</div>
+      </div>
+
+      <div class="field-group">
+        <label>Your GCash Mobile Number</label>
+        <input type="tel" id="gcashNum" placeholder="09XX XXX XXXX" maxlength="11"/>
+      </div>
+
+      <p class="err-msg" id="err2"></p>
+      <button class="action-btn btn-gcash" onclick="sendOTP()">💙 Send OTP &amp; Confirm →</button>
+      <button class="action-btn btn-outline" onclick="goToPanel(1)" style="margin-top:10px;">← Back</button>
+    </div>
+
+    
+    <div class="panel co-card" id="panel3">
+      <div class="otp-wrap">
+        <div class="otp-icon">📱</div>
+        <h3 style="text-align:center;">Enter OTP Code</h3>
+        <p style="font-size:13px;color:#8a7060;margin-top:-8px;margin-bottom:0;">
+          A 6-digit OTP was sent to <strong id="otpPhone">09XX XXX XXXX</strong><br/>
+          <span style="font-size:11px;">(Demo: use <strong>123456</strong>)</span>
+        </p>
+        <div class="otp-inputs">
+          <input class="otp-box" id="o1" maxlength="1" oninput="otpMove(this,'o2')" onkeydown="otpBack(event,this,'')"/>
+          <input class="otp-box" id="o2" maxlength="1" oninput="otpMove(this,'o3')" onkeydown="otpBack(event,this,'o1')"/>
+          <input class="otp-box" id="o3" maxlength="1" oninput="otpMove(this,'o4')" onkeydown="otpBack(event,this,'o2')"/>
+          <input class="otp-box" id="o4" maxlength="1" oninput="otpMove(this,'o5')" onkeydown="otpBack(event,this,'o3')"/>
+          <input class="otp-box" id="o5" maxlength="1" oninput="otpMove(this,'o6')" onkeydown="otpBack(event,this,'o4')"/>
+          <input class="otp-box" id="o6" maxlength="1" oninput="otpMove(this,'')"   onkeydown="otpBack(event,this,'o5')"/>
+        </div>
+        <p class="otp-timer">Code expires in <span id="otpTimer">2:00</span></p>
+        <button class="resend-btn" onclick="resendOTP()">Resend OTP</button>
+      </div>
+      <p class="err-msg" id="err3"></p>
+      <button class="action-btn btn-gcash" onclick="verifyOTP()">✅ Verify &amp; Pay</button>
+      <button class="action-btn btn-outline" onclick="goToPanel(2)" style="margin-top:10px;">← Back</button>
+    </div>
+
+  </div>
+
+  
+  <div>
+    <div class="summary-card">
+      <h3>Order Summary</h3>
+      <img id="sumImg" class="summary-img" src="" alt="Product"/>
+      <div class="summary-name" id="sumName">—</div>
+      <div class="summary-cat"  id="sumCat">—</div>
+      <div class="summary-row"><span>Price</span>      <span id="sumPrice">—</span></div>
+      <div class="summary-row"><span>Delivery Fee</span><span>₱ 15</span></div>
+      <div class="summary-row"><span>Qty</span>         <span>1</span></div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="sumTotal">—</span>
+      </div>
+    </div>
+  </div>
+
+</div><
+
+
+<div class="receipt-wrap" id="receiptWrap">
+  <div class="receipt-card">
+
+    <div class="receipt-top">
+      <div class="receipt-check">✅</div>
+      <div class="receipt-title">Payment Successful!</div>
+      <div class="receipt-subtitle">Thank you for your purchase at Woodworks Furniture</div>
+      <div class="receipt-ref" id="receiptRef">REF: WW-000000</div>
+    </div>
+
+    <div class="receipt-body">
+      <div class="receipt-product">
+        <img class="receipt-prod-img" id="rcptImg" src="" alt="Product"/>
+        <div>
+          <div class="receipt-prod-name" id="rcptName">—</div>
+          <div class="receipt-prod-cat"  id="rcptCat">—</div>
+        </div>
+      </div>
+
+      <div class="receipt-row"><span class="rl">Customer Name</span>    <span class="rv" id="rcptCustomer">—</span></div>
+      <div class="receipt-row"><span class="rl">Email</span>            <span class="rv" id="rcptEmail">—</span></div>
+      <div class="receipt-row"><span class="rl">Phone</span>            <span class="rv" id="rcptPhone">—</span></div>
+      <div class="receipt-row"><span class="rl">Delivery Address</span> <span class="rv" id="rcptAddress" style="text-align:right;max-width:60%;">—</span></div>
+      <div class="receipt-row"><span class="rl">Order Notes</span>      <span class="rv" id="rcptNotes">—</span></div>
+      <div class="receipt-row"><span class="rl">Order Date</span>       <span class="rv" id="rcptDate">—</span></div>
+
+      <div class="receipt-gcash-badge">
+        <span class="gcash-badge-icon">💙</span>
+        <div class="gcash-badge-text">
+          <div class="gbt">Paid via GCash</div>
+          <div class="gbv" id="rcptGcash">09660499672</div>
+        </div>
+      </div>
+
+      <div class="receipt-row"><span class="rl">Product Price</span>  <span class="rv" id="rcptPrice">—</span></div>
+      <div class="receipt-row"><span class="rl">Delivery Fee</span>   <span class="rv">₱ 15</span></div>
+      <div class="receipt-row total-row">
+        <span class="rl">Total Paid</span>
+        <span class="rv" id="rcptTotal">—</span>
+      </div>
+
+      <div class="paid-stamp"><span>PAID</span></div>
+    </div>
+
+    <div class="receipt-footer">
+      <button class="print-btn" onclick="window.print()">🖨️ Print / Save Receipt</button>
+      <a href="home.html" class="home-btn">← Back to Home</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  
+   let product = {};
+  let otpInterval = null;
+  let otpSeconds  = 120;
+
+  const backendUrl = "http://localhost:3000";
+
+  window.addEventListener("load", () => {
+    const u = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!u) { window.location.href = "login.html"; return; }
+
+    product = JSON.parse(sessionStorage.getItem("ww_checkout_product") || "{}");
+    if (!product.name) {
+      
+      product = { name:"Teak Wood Sofa Set", cat:"Living Room", price:"₱ 28,500", rawPrice:28500, img:"" };
+    }
+
+   
+    document.getElementById("sumName").textContent  = product.name;
+    document.getElementById("sumCat").textContent   = product.cat;
+    document.getElementById("sumPrice").textContent = product.price;
+    const total = (product.rawPrice || 0) + 1500;
+    document.getElementById("sumTotal").textContent = "₱ " + total.toLocaleString();
+    document.getElementById("gcashAmount").textContent = "₱ " + total.toLocaleString();
+    if (product.img) document.getElementById("sumImg").src = product.img;
+
+    
+    document.getElementById("custEmail").value = u.email || "";
+    const names = (u.fullName || "").split(" ");
+    document.getElementById("firstName").value = names[0] || "";
+    document.getElementById("lastName").value  = names.slice(1).join(" ") || "";
+  });
+
+ 
+  function goToPanel(n) {
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("panel" + n).classList.add("active");
+    updateStepBar(n);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  function updateStepBar(n) {
+    [1,2,3,4].forEach(i => {
+      const s = document.getElementById("sb" + i);
+      s.classList.remove("active","done");
+      if (i < n)  s.classList.add("done");
+      if (i === n) s.classList.add("active");
+    });
+    [1,2,3].forEach(i => {
+      document.getElementById("sl" + i).classList.toggle("done", i < n);
+    });
+  }
+
+  
+  function goToPayment() {
+    const fn   = document.getElementById("firstName").value.trim();
+    const ln   = document.getElementById("lastName").value.trim();
+    const em   = document.getElementById("custEmail").value.trim();
+    const addr = document.getElementById("custAddress").value.trim();
+    const err  = document.getElementById("err1");
+
+    if (!fn || !ln)            { err.textContent = "Please enter your full name."; return; }
+    if (!em || !em.includes("@")) { err.textContent = "Please enter a valid email."; return; }
+    if (!addr)                 { err.textContent = "Please enter your delivery address."; return; }
+    err.textContent = "";
+    goToPanel(2);
+  }
+
+  
+  function sendOTP() {
+    const num = document.getElementById("gcashNum").value.trim();
+    const err = document.getElementById("err2");
+    if (!num || num.length < 10) { err.textContent = "Please enter a valid GCash number."; return; }
+    err.textContent = "";
+    document.getElementById("otpPhone").textContent = num;
+    goToPanel(3);
+    startOTPTimer();
+    document.getElementById("o1").focus();
+  }
+
+  function startOTPTimer() {
+    otpSeconds = 120;
+    clearInterval(otpInterval);
+    otpInterval = setInterval(() => {
+      otpSeconds--;
+      const m = String(Math.floor(otpSeconds/60)).padStart(1,"0");
+      const s = String(otpSeconds % 60).padStart(2,"0");
+      document.getElementById("otpTimer").textContent = m + ":" + s;
+      if (otpSeconds <= 0) { clearInterval(otpInterval); document.getElementById("otpTimer").textContent = "Expired"; }
+    }, 1000);
+  }
+
+  function resendOTP() { startOTPTimer(); ["o1","o2","o3","o4","o5","o6"].forEach(id => document.getElementById(id).value = ""); document.getElementById("o1").focus(); }
+
+
+  
+ function verifyOTP() {
+    const otp = ["o1","o2","o3","o4","o5","o6"].map(id => document.getElementById(id).value).join("");
+    const err = document.getElementById("err3");
+    if (otp.length < 6) { err.textContent = "Please enter all 6 digits."; return; }
+    if (otp !== "123456") { err.textContent = "Incorrect OTP. (Hint: use 123456)"; return; }
+    err.textContent = "";
+    clearInterval(otpInterval);
+    showReceipt();
+  }
+
+  
+  function otpMove(el, nextId) {
+    if (el.value && nextId) document.getElementById(nextId).focus();
+  }
+  function otpBack(e, el, prevId) {
+    if (e.key === "Backspace" && !el.value && prevId) document.getElementById(prevId).focus();
+  }
+ 
+  function showReceipt() {
+    const fn    = document.getElementById("firstName").value.trim();
+    const ln    = document.getElementById("lastName").value.trim();
+    const em    = document.getElementById("custEmail").value.trim();
+    const ph    = document.getElementById("custPhone").value.trim() || "";
+    const addr  = document.getElementById("custAddress").value.trim();
+    const notes = document.getElementById("custNotes").value.trim() || "None";
+    const gmailVerify = document.getElementById("gcashNum").value.trim();
+    const total = (product.rawPrice || 0) + 1500;
+    const ref   = "WW-" + Date.now().toString().slice(-6);
+    const now   = new Date().toLocaleString("en-PH", {dateStyle:"long", timeStyle:"short"});
+
+    
+    document.getElementById("receiptRef").textContent     = "REF: " + ref;
+    document.getElementById("rcptName").textContent       = product.name;
+    document.getElementById("rcptCat").textContent        = product.cat;
+    document.getElementById("rcptCustomer").textContent   = fn + " " + ln;
+    document.getElementById("rcptEmail").textContent      = em;
+    document.getElementById("rcptPhone").textContent      = ph || "(not provided)";
+    document.getElementById("rcptAddress").textContent    = addr;
+    document.getElementById("rcptNotes").textContent      = notes;
+    document.getElementById("rcptDate").textContent       = now;
+    document.getElementById("rcptGcash").textContent      = gmailVerify;
+    document.getElementById("rcptPrice").textContent      = product.price;
+    document.getElementById("rcptTotal").textContent      = "₱ " + total.toLocaleString();
+    if (product.img) document.getElementById("rcptImg").src = product.img;
+
+    
+    fetch(`${backendUrl}/api/order`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ref,
+        product: { name: product.name, cat: product.cat, rawPrice: product.rawPrice },
+        customer: { fn, ln, em, ph, addr, notes },
+        gcash: gmailVerify,
+        total,
+        date: now
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.error) {
+        console.error("Order error:", data.error);
+      } else {
+        console.log("Order saved:", data);
+      }
+    })
+    .catch(err => console.error("Order submission failed:", err));
+
+ 
+  document.getElementById("checkoutWrap").style.display = "none";
+  document.getElementById("receiptWrap").style.display = "block";
+
+  
+  updateStepBar(4);
+}
+
+ 
+</script>
+</body>
+</html>

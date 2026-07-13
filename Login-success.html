@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Success</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="login-card success-card">
+      <h2 id="welcomeText">Login Successful!</h2>
+      <p class="subtext">Welcome back to Woodworks Furniture</p>
+
+      <button onclick="ok()">ok</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (user) {
+      document.getElementById("welcomeText").innerText =
+        "Welcome, " + user.fullName + "!";
+    } else {
+      window.location.href = "home.html";
+    }
+    function ok() {
+  window.location.href = "home.html";
+}
+ 
+
+function logout() {
+  localStorage.removeItem("loggedInUser");
+  window.location.href = "home.html";
+}
+ 
+
+function requireAuth() {
+  const user = JSON.parse(localStorage.getItem("loggedInUser"));
+  if (!user) {
+    window.location.href = "login.html";
+  }
+  return user;
+}
+ 
+
+function getLoggedInUser() {
+  try {
+    return JSON.parse(localStorage.getItem("loggedInUser")) || null;
+  } catch {
+    return null;
+  }
+}
+ 
+
+function saveUser(userObj) {
+  localStorage.setItem("loggedInUser", JSON.stringify(userObj));
+}
+ 
+  </script>
+  
+  </script>
+</body>
+</html>
